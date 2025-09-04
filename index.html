@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laundry Mart — Professional Laundry Services</title>
+  <meta name="description" content="Professional laundry services with booking, cart, email confirmation and newsletter subscription." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af'
+            }
+          },
+          boxShadow: {
+            smooth: '0 10px 25px -10px rgba(2, 6, 23, 0.15)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+    // TODO: Replace with your actual EmailJS Public Key
+    // emailjs.init('YOUR_EMAILJS_PUBLIC_KEY');
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-white text-slate-800">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 text-white font-semibold">LM</span>
+          <span class="font-semibold text-lg">Laundry Mart</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 font-medium">
+          <a href="#home" class="hover:text-brand-700">Home</a>
+          <a href="#services" class="hover:text-brand-700">Services</a>
+          <a href="#quality" class="hover:text-brand-700">Quality</a>
+          <a href="#pricing" class="hover:text-brand-700">Pricing</a>
+          <a href="#booking" class="hover:text-brand-700">Book</a>
+          <a href="#newsletter" class="hover:text-brand-700">Newsletter</a>
+          <a href="#contact" class="hover:text-brand-700">Contact</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <button id="cartBtn" class="relative inline-flex items-center gap-2 rounded-xl border px-3 py-2 hover:shadow-sm">
+              <!-- cart icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.438m0 0L6.75 14.25m-1.644-8.977h12.128c.74 0 1.253.72 1.052 1.43l-1.286 4.5a1.125 1.125 0 01-1.073.797H7.5m0 0L6.24 6.75m1.26 7.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm9 0a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" />
+              </svg>
+              <span>Cart</span>
+              <span id="cartCount" class="absolute -top-2 -right-2 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-brand-600 px-1 text-xs font-semibold text-white">0</span>
+            </button>
+          </div>
+          <button class="md:hidden inline-flex items-center rounded-xl border px-3 py-2" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">Menu</button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t">
+      <div class="px-4 py-3 flex flex-wrap gap-3">
+        <a href="#home" class="w-full">Home</a>
+        <a href="#services" class="w-full">Services</a>
+        <a href="#quality" class="w-full">Quality</a>
+        <a href="#pricing" class="w-full">Pricing</a>
+        <a href="#booking" class="w-full">Book</a>
+        <a href="#newsletter" class="w-full">Newsletter</a>
+        <a href="#contact" class="w-full">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-brand-100 via-white to-white"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">Fresh Clothes, Faster Delivery.</h1>
+        <p class="mt-4 text-lg text-slate-600">Premium wash, dry & fold with on-time pickup and doorstep delivery. Book in 30 seconds — we’ll handle the rest.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#booking" class="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 font-semibold text-white shadow-smooth hover:bg-brand-700">Book Now</a>
+          <a href="#services" class="inline-flex items-center gap-2 rounded-2xl border px-5 py-3 font-semibold hover:shadow-smooth">Explore Services</a>
+        </div>
+        <div class="mt-6 flex items-center gap-6 text-sm text-slate-600">
+          <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-green-500"></span> Timely Delivery</div>
+          <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-blue-500"></span> Quick Support</div>
+          <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-amber-500"></span> Affordable Pricing</div>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="rounded-3xl shadow-smooth border bg-white p-4">
+          <img src="image.png" alt="Laundry" class="rounded-2xl object-cover w-full h-80">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services (Inserted static section as requested) -->
+  <section id="services" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold">Our Services</h2>
+        <p class="text-slate-600 mt-2">Pick your plan — add to cart — book in seconds.</p>
+      </div>
+
+      <div id="serviceGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="group rounded-2xl border bg-white shadow overflow-hidden flex flex-col">
+          <img src="https://images.unsplash.com/photo-1585386959984-a41552231658?q=80&w=1200&auto=format&fit=crop" 
+               alt="Wash & Fold" 
+               class="h-36 w-full object-cover group-hover:scale-105 transition-transform"/>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-lg font-semibold">Wash & Fold</h3>
+            <p class="text-slate-600">Casual wear, daily laundry.</p>
+            <div class="mt-3 text-xl font-bold">₹49<span class="text-sm text-slate-500">/kg</span></div>
+            <div class="mt-5 flex gap-3">
+              <button data-add="wash-fold" class="addBtn bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700">Add Item</button>
+              <button data-remove="wash-fold" class="removeBtn hidden border px-4 py-2 rounded-xl">Remove Item</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group rounded-2xl border bg-white shadow overflow-hidden flex flex-col">
+          <img src="https://images.unsplash.com/photo-1604335399105-a0d7d5cfe5f4?q=80&w=1200&auto=format&fit=crop" 
+               alt="Dry Cleaning" 
+               class="h-36 w-full object-cover group-hover:scale-105 transition-transform"/>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-lg font-semibold">Dry Cleaning</h3>
+            <p class="text-slate-600">Suits, sarees & delicate.</p>
+            <div class="mt-3 text-xl font-bold">₹149<span class="text-sm text-slate-500">/item</span></div>
+            <div class="mt-5 flex gap-3">
+              <button data-add="dry-clean" class="addBtn bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700">Add Item</button>
+              <button data-remove="dry-clean" class="removeBtn hidden border px-4 py-2 rounded-xl">Remove Item</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group rounded-2xl border bg-white shadow overflow-hidden flex flex-col">
+          <img src="https://images.unsplash.com/photo-1592329427833-9f62bc3c9c65?q=80&w=1200&auto=format&fit=crop" 
+               alt="Ironing" 
+               class="h-36 w-full object-cover group-hover:scale-105 transition-transform"/>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-lg font-semibold">Ironing</h3>
+            <p class="text-slate-600">Perfect crisp finish.</p>
+            <div class="mt-3 text-xl font-bold">₹12<span class="text-sm text-slate-500">/item</span></div>
+            <div class="mt-5 flex gap-3">
+              <button data-add="ironing" class="addBtn bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700">Add Item</button>
+              <button data-remove="ironing" class="removeBtn hidden border px-4 py-2 rounded-xl">Remove Item</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="group rounded-2xl border bg-white shadow overflow-hidden flex flex-col">
+          <img src="https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=1200&auto=format&fit=crop" 
+               alt="Shoe Cleaning" 
+               class="h-36 w-full object-cover group-hover:scale-105 transition-transform"/>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-lg font-semibold">Shoe Cleaning</h3>
+            <p class="text-slate-600">Deep clean your kicks.</p>
+            <div class="mt-3 text-xl font-bold">₹199<span class="text-sm text-slate-500">/pair</span></div>
+            <div class="mt-5 flex gap-3">
+              <button data-add="shoe-clean" class="addBtn bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700">Add Item</button>
+              <button data-remove="shoe-clean" class="removeBtn hidden border px-4 py-2 rounded-xl">Remove Item</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quality Description Section -->
+  <section id="quality" class="py-16 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold">What Makes Us Different</h2>
+      <p class="mt-3 text-slate-600">We focus on the details that matter to you. These are our core promises.</p>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-2xl border bg-white p-6 text-left shadow-smooth">
+          <div class="text-brand-700 font-semibold">Premium Services</div>
+          <p class="mt-2 text-slate-600">Top-grade detergents, fabric-safe processes, and quality checks on every order.</p>
+        </div>
+        <div class="rounded-2xl border bg-white p-6 text-left shadow-smooth">
+          <div class="text-brand-700 font-semibold">Quick Support</div>
+          <p class="mt-2 text-slate-600">Fast chat & call assistance from 8 AM – 10 PM, seven days a week.</p>
+        </div>
+        <div class="rounded-2xl border bg-white p-6 text-left shadow-smooth">
+          <div class="text-brand-700 font-semibold">Timely Delivery</div>
+          <p class="mt-2 text-slate-600">Reliable pickup & on-time delivery with live status updates.</p>
+        </div>
+        <div class="rounded-2xl border bg-white p-6 text-left shadow-smooth">
+          <div class="text-brand-700 font-semibold">Affordable Prices</div>
+          <p class="mt-2 text-slate-600">Clear, competitive pricing — no hidden charges, ever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold">Simple Pricing</h2>
+        <p class="text-slate-600 mt-2">Pay only for what you need.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border p-6 shadow-smooth">
+          <h3 class="text-xl font-semibold">Wash & Fold</h3>
+          <p class="text-slate-600 mt-1">Everyday wear, quick turnaround.</p>
+          <div class="mt-4 text-3xl font-bold">₹49<span class="text-base font-medium text-slate-500">/kg</span></div>
+        </div>
+        <div class="rounded-2xl border p-6 shadow-smooth">
+          <h3 class="text-xl font-semibold">Dry Cleaning</h3>
+          <p class="text-slate-600 mt-1">Delicate & formal wear.</p>
+          <div class="mt-4 text-3xl font-bold">₹149<span class="text-base font-medium text-slate-500">/item</span></div>
+        </div>
+        <div class="rounded-2xl border p-6 shadow-smooth">
+          <h3 class="text-xl font-semibold">Ironing</h3>
+          <p class="text-slate-600 mt-1">Crisp & wrinkle-free.</p>
+          <div class="mt-4 text-3xl font-bold">₹12<span class="text-base font-medium text-slate-500">/item</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking" class="py-16 bg-slate-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold">Book Your Service</h2>
+        <p class="text-slate-600 mt-2">Fill the form and we’ll confirm your pickup.</p>
+      </div>
+
+      <form id="bookingForm" class="grid gap-5 rounded-3xl border bg-white p-6 shadow-smooth">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Full Name</label>
+            <input name="name" type="text" required class="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-600" placeholder="Your Name" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Email</label>
+            <input name="email" type="email" required class="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-600" placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Phone</label>
+            <input name="phone" type="tel" required class="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-600" placeholder="9876543210" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Preferred Date</label>
+            <input name="date" type="date" required class="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Service</label>
+          <select name="service" required class="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-600">
+            <option value="Wash & Fold">Wash & Fold</option>
+            <option value="Dry Cleaning">Dry Cleaning</option>
+            <option value="Ironing">Ironing</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button id="bookNowBtn" type="submit" class="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.3 8.3l-5 5a1 1 0 01-1.4 0l-2-2a1 1 0 011.4-1.4l1.3 1.3 4.3-4.3a1 1 0 011.4 1.4z"/></svg>
+            Book Now
+          </button>
+          <p id="bookingMsg" class="hidden text-green-600 font-semibold">Thank you For Booking the Service. We will get back to you soon!</p>
+        </div>
+        <p id="emailWarn" class="hidden text-sm text-amber-600">(Note: Configure EmailJS keys to enable email sending.)</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section id="newsletter" class="py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-bold">Stay in the Loop</h2>
+      <p class="text-slate-600 mt-2">Subscribe for offers, updates, and tips.</p>
+      <form id="newsletterForm" class="mt-8 grid sm:grid-cols-3 gap-3">
+        <input type="text" name="fullName" placeholder="Full Name" class="sm:col-span-1 rounded-2xl border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600" required>
+        <input type="email" name="email" placeholder="Email Address" class="sm:col-span-1 rounded-2xl border px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600" required>
+        <button class="sm:col-span-1 rounded-2xl bg-brand-600 px-5 py-3 font-semibold text-white hover:bg-brand-700" type="submit">Subscribe</button>
+      </form>
+      <p id="newsletterMsg" class="mt-3 hidden text-green-600 font-semibold">Thanks for subscribing! Welcome to the Laundry Mart family.</p>
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="border-t bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid md:grid-cols-4 gap-8">
+      <div class="col-span-2">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 text-white font-semibold">LM</span>
+          <span class="font-semibold text-lg">Laundry Mart</span>
+        </div>
+        <p class="mt-4 text-slate-600">Doorstep pickup and delivery across your city. Clean clothes, happy you.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3">Company</h4>
+        <ul class="space-y-2 text-slate-600">
+          <li><a href="#quality" class="hover:text-brand-700">About Us</a></li>
+          <li><a href="#pricing" class="hover:text-brand-700">Pricing</a></li>
+          <li><a href="#services" class="hover:text-brand-700">Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-3">Contact</h4>
+        <ul class="space-y-2 text-slate-600">
+          <li><a href="mailto:hello@laundrymart.example" class="hover:text-brand-700">hello@laundrymart.example</a></li>
+          <li><a href="tel:+919999999999" class="hover:text-brand-700">+91 99999 99999</a></li>
+          <li class="flex gap-3 pt-1">
+            <a href="#" aria-label="Facebook" class="hover:text-brand-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7h-2v-2.9h2v-2.2c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2v1.9h2.3l-.4 2.9h-1.9v7A10 10 0 0022 12z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="hover:text-brand-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm5 5a5 5 0 100 10 5 5 0 000-10zm0 2.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM18 6.5a1 1 0 100 2 1 1 0 000-2z"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter" class="hover:text-brand-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.9c-.7.3-1.5.6-2.2.7.8-.5 1.4-1.2 1.7-2.1-.7.5-1.6.8-2.5 1-1.4-1.5-3.7-1.6-5.2-.2-1 1-1.4 2.6-.9 4C9.6 9.1 6.9 7.8 5 5.6c-.9 1.6-.4 3.6 1.1 4.6-.6 0-1.1-.2-1.6-.5 0 1.7 1.2 3.2 2.8 3.5-.5.1-1 .2-1.5.1.4 1.4 1.8 2.3 3.2 2.3-1.3 1-2.9 1.6-4.6 1.6H4c1.7 1.1 3.7 1.6 5.7 1.6 6.9 0 10.7-5.9 10.5-11.2.7-.5 1.3-1.1 1.8-1.8z"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t py-4 text-center text-sm text-slate-600">© <span id="year"></span> Laundry Mart. All rights reserved.</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Utility: format toast
+    function showToast(msg, ok = true) {
+      const toast = document.createElement('div');
+      toast.textContent = msg;
+      toast.className = `fixed left-1/2 top-6 -translate-x-1/2 z-50 rounded-xl px-4 py-2 shadow-smooth border bg-white ${ok ? 'text-green-700 border-green-200' : 'text-red-700 border-red-200'}`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Services Data
+    const services = [
+      { id: 'wash-fold', title: 'Wash & Fold', desc: 'Casual wear, daily laundry.', price: 49, unit: 'kg', img: 'https://images.unsplash.com/photo-1585386959984-a41552231658?q=80&w=1200&auto=format&fit=crop' },
+      { id: 'dry-clean', title: 'Dry Cleaning', desc: 'Suits, sarees & delicate', price: 149, unit: 'item', img: 'https://images.unsplash.com/photo-1604335399105-a0d7d5cfe5f4?q=80&w=1200&auto=format&fit=crop' },
+      { id: 'ironing', title: 'Ironing', desc: 'Perfect crisp finish.', price: 12, unit: 'item', img: 'https://images.unsplash.com/photo-1592329427833-9f62bc3c9c65?q=80&w=1200&auto=format&fit=crop' },
+      { id: 'shoe-clean', title: 'Shoe Cleaning', desc: 'Deep clean your kicks.', price: 199, unit: 'pair', img: 'https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=1200&auto=format&fit=crop' }
+    ];
+
+    // Render Services with Add/Remove toggle (only if grid is empty)
+    const grid = document.getElementById('serviceGrid');
+    const cart = new Set();
+
+    function updateCartCount() {
+      document.getElementById('cartCount').textContent = cart.size;
+    }
+
+    function renderServiceCard(svc) {
+      const card = document.createElement('div');
+      card.className = 'group rounded-2xl border bg-white shadow-smooth overflow-hidden flex flex-col';
+      card.innerHTML = `
+        <div class="h-36 overflow-hidden">
+          <img src="${svc.img}" alt="${svc.title}" class="h-36 w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <h3 class="text-lg font-semibold">${svc.title}</h3>
+          <p class="mt-1 text-slate-600">${svc.desc}</p>
+          <div class="mt-3 text-xl font-bold">₹${svc.price}<span class="text-base font-medium text-slate-500">/${svc.unit}</span></div>
+          <div class="mt-5 flex gap-3">
+            <button data-add="${svc.id}" class="addBtn inline-flex items-center gap-2 rounded-xl bg-brand-600 px-4 py-2 text-white font-semibold hover:bg-brand-700 ${cart.has(svc.id) ? 'hidden' : ''}">
+              Add Item
+            </button>
+            <button data-remove="${svc.id}" class="removeBtn inline-flex items-center gap-2 rounded-xl border px-4 py-2 font-semibold hover:shadow-sm ${cart.has(svc.id) ? '' : 'hidden'}">
+              Remove Item
+            </button>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    }
+
+    // If serviceGrid doesn't already contain cards (no data-add buttons), then render dynamically
+    if (!grid.querySelector('button[data-add]')) {
+      services.forEach(renderServiceCard);
+    }
+
+    // Delegate Add/Remove clicks
+    grid.addEventListener('click', (e) => {
+      const addBtn = e.target.closest('button[data-add]');
+      const removeBtn = e.target.closest('button[data-remove]');
+      if (addBtn) {
+        const addId = addBtn.getAttribute('data-add');
+        cart.add(addId);
+        const card = addBtn.closest('.group');
+        if (card) {
+          const addEl = card.querySelector(`[data-add="${addId}"]`);
+          const removeEl = card.querySelector(`[data-remove="${addId}"]`);
+          if (addEl) addEl.classList.add('hidden');
+          if (removeEl) removeEl.classList.remove('hidden');
+        }
+        updateCartCount();
+        showToast('Item added to cart');
+      }
+      if (removeBtn) {
+        const removeId = removeBtn.getAttribute('data-remove');
+        cart.delete(removeId);
+        const card = removeBtn.closest('.group');
+        if (card) {
+          const addEl = card.querySelector(`[data-add="${removeId}"]`);
+          const removeEl = card.querySelector(`[data-remove="${removeId}"]`);
+          if (removeEl) removeEl.classList.add('hidden');
+          if (addEl) addEl.classList.remove('hidden');
+        }
+        updateCartCount();
+        showToast('Item removed from cart');
+      }
+    });
+
+    // Booking form -> EmailJS + confirmation message under button
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingMsg = document.getElementById('bookingMsg');
+    const emailWarn = document.getElementById('emailWarn');
+
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('bookNowBtn');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+
+      const formData = new FormData(bookingForm);
+      const payload = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        phone: formData.get('phone'),
+        date: formData.get('date'),
+        service: formData.get('service'),
+        cart_count: String(cart.size),
+      };
+
+      // Show message regardless; try email if configured
+      bookingMsg.classList.remove('hidden');
+
+      try {
+        // Replace with your actual IDs
+        const SERVICE_ID = 'YOUR_SERVICE_ID';
+        const TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+        const PUBLIC_KEY = 'YOUR_EMAILJS_PUBLIC_KEY';
+
+        if (!PUBLIC_KEY || PUBLIC_KEY.startsWith('YOUR_')) {
+          emailWarn.classList.remove('hidden');
+        } else {
+          emailWarn.classList.add('hidden');
+        }
+
+        if (window.emailjs && PUBLIC_KEY && !PUBLIC_KEY.startsWith('YOUR_')) {
+          if (!emailjs.__inited) {
+            emailjs.init(PUBLIC_KEY);
+            emailjs.__inited = true;
+          }
+          await emailjs.send(SERVICE_ID, TEMPLATE_ID, payload);
+          showToast('Confirmation email sent.');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Email sending failed (check EmailJS setup).', false);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+        bookingForm.reset();
+      }
+    });
+
+    // Newsletter
+    const newsletterForm = document.getElementById('newsletterForm');
+    const newsletterMsg = document.getElementById('newsletterMsg');
+
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(newsletterForm);
+      const entry = { name: fd.get('fullName'), email: fd.get('email'), ts: Date.now() };
+      const key = 'lm_newsletter_subscribers';
+      const existing = JSON.parse(localStorage.getItem(key) || '[]');
+      existing.push(entry);
+      localStorage.setItem(key, JSON.stringify(existing));
+      newsletterMsg.classList.remove('hidden');
+      showToast('Subscribed successfully!');
+      newsletterForm.reset();
+    });
+
+    // initial cart count
+    updateCartCount();
+  </script>
+</body>
+</html>
